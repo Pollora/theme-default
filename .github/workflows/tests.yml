@@ -103,6 +103,8 @@ jobs:
 
       - name: Prepare .env
         working-directory: site
+        env:
+          MODULES_GITHUB_TOKEN: ${{ github.token }}
         run: |
           cp .env.example .env
           sed -i \
@@ -114,6 +116,8 @@ jobs:
             -e 's/^# DB_USERNAME=.*/DB_USERNAME=db/' \
             -e 's/^# DB_PASSWORD=.*/DB_PASSWORD=db/' \
             .env
+          # Templates are chosen from the tags of their repository: api.github.com allows 60 anonymous requests an hour for each address, which runners share
+          printf '\nMODULES_GITHUB_TOKEN=%s\n' "$MODULES_GITHUB_TOKEN" >> .env
 
       - name: Install Composer dependencies
         working-directory: site
